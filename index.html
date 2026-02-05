@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Monitoreo de Tanque</title>
+
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding-top: 40px;
+    }
+
+    .panel {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-top: 40px;
+    }
+
+    .luz {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #334155;
+      box-shadow: 0 0 15px black;
+    }
+
+    .lleno {
+      background: #22c55e;
+      box-shadow: 0 0 30px #22c55e;
+    }
+
+    .vaciando {
+      background: #ef4444;
+      box-shadow: 0 0 30px #ef4444;
+    }
+
+    button {
+      margin: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Estado del Tanque</h1>
+
+  <div class="panel">
+    <div>
+      <div id="luzVaciando" class="luz"></div>
+      <p>Vaciando / Llenando</p>
+    </div>
+
+    <div>
+      <div id="luzLleno" class="luz"></div>
+      <p>Tanque Lleno</p>
+    </div>
+  </div>
+
+  <button onclick="estadoLleno()">Sensor = LLENO</button>
+  <button onclick="estadoVaciando()">Sensor = VACIANDO</button>
+
+  <script>
+    function estadoLleno() {
+      document.getElementById("luzLleno").className = "luz lleno";
+      document.getElementById("luzVaciando").className = "luz";
+    }
+
+    function estadoVaciando() {
+      document.getElementById("luzLleno").className = "luz";
+      document.getElementById("luzVaciando").className = "luz vaciando";
+    }
+  </script>
+
+</body>
+</html>
